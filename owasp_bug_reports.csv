@@ -1,0 +1,8 @@
+Title,Severity,OWASP Category,Endpoints,Impact,Immediate Fix
+Reviews expose user & admin emails,High,A02 — Cryptographic Failures / Sensitive Data Exposure,GET /product/:id/reviews,"Disclosure of PII (user and admin emails), phishing, compliance risk","Remove emails from public API responses, mask PII"
+SQL login bypass via ' OR 1=1 --,Critical,A03 — Injection (SQL Injection),POST /login,"Full account compromise, DB read/write/exec","Use parameterized queries, lock compromised accounts, enable MFA"
+Access to Confidential Document without authorization,High,A01 — Broken Access Control,"GET /documents/:id, /download?file=...","Confidential data leakage, legal and business impact","Enforce ACLs, move sensitive files out of webroot"
+Poison Null Byte bypass for forbidden files,High,A05 — Security Misconfiguration,/ftp/download?file=...,"Disclosure of source code, configs, secrets","Canonicalize filenames, reject control characters"
+View another user's shopping basket (IDOR),High,A01 — Broken Access Control (IDOR),"GET /basket/:id, /cart?userId=...","Exposure of PII, addresses, payment metadata","Check ownership server-side, use session identity not client-supplied IDs"
+Unauthorized removal of all 5-star reviews,High,A01 — Broken Access Control,"POST /reviews/bulk-delete, DELETE /reviews?rating=5","Data integrity loss, reputational damage","Restrict bulk delete to admin roles, require confirmation"
+Reflected XSS via unsanitized id parameter,High,A03 — Injection (XSS),/track?id=...,"Session theft, client-side attacks, phishing","Output encode untrusted data, CSP, input validation"
